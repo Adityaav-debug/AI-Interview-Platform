@@ -1,0 +1,676 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ARIA – AI Interview Platform | Powered by Gemini</title>
+  <meta name="description"
+    content="ARIA is an advanced AI-powered interview platform that conducts personalized technical interviews, evaluates candidates, and provides detailed performance feedback." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap"
+    rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+
+<body>
+
+  <!-- ═══════════════════════════════════════════════════════════════════════════
+     PARTICLE CANVAS
+═══════════════════════════════════════════════════════════════════════════ -->
+  <canvas id="particleCanvas"></canvas>
+
+  <!-- ═══════════════════════════════════════════════════════════════════════════
+     NAVIGATION
+═══════════════════════════════════════════════════════════════════════════ -->
+  <nav class="navbar" id="navbar">
+    <div class="nav-brand">
+      <div class="nav-logo">
+        <span class="logo-icon">◈</span>
+        <span class="logo-text">ARIA</span>
+      </div>
+      <span class="nav-tagline">AI Interview Platform</span>
+    </div>
+    <div class="nav-links">
+      <a href="#" id="navHome" class="nav-link active">Home</a>
+      <a href="#features" class="nav-link">Features</a>
+      <button id="themeToggle" class="theme-toggle-btn" title="Toggle Theme">☀️</button>
+      <span class="nav-badge">Powered by Gemini</span>
+    </div>
+  </nav>
+
+  <!-- ═══════════════════════════════════════════════════════════════════════════
+     SECTION 1 – HERO / LANDING
+═══════════════════════════════════════════════════════════════════════════ -->
+  <section id="heroSection" class="section hero-section">
+    <div class="hero-content">
+      <div class="hero-badge">
+        <span class="badge-dot"></span>
+        <span>AI-Powered • Real-time Evaluation • Instant Feedback</span>
+      </div>
+
+      <h1 class="hero-title">
+        <span class="gradient-text">Meet ARIA</span><br />
+        <span class="hero-subtitle-text">Your AI Interview</span><br />
+        <span class="hero-accent-text">Companion</span>
+      </h1>
+
+      <p class="hero-description">
+        ARIA conducts fully personalized technical interviews tailored to your job requirements
+        and the candidate's projects. Get intelligent scoring, deep insights, and actionable
+        feedback — all powered by Google Gemini.
+      </p>
+
+      <div class="hero-stats">
+        <div class="stat-item">
+          <span class="stat-number" data-target="98">0</span><span class="stat-suffix">%</span>
+          <span class="stat-label">Accuracy</span>
+        </div>
+        <div class="stat-divider"></div>
+        <div class="stat-item">
+          <span class="stat-number" data-target="10">0</span><span class="stat-suffix">+</span>
+          <span class="stat-label">Questions</span>
+        </div>
+        <div class="stat-divider"></div>
+        <div class="stat-item">
+          <span class="stat-number" data-target="5">0</span><span class="stat-suffix">s</span>
+          <span class="stat-label">Instant Eval</span>
+        </div>
+      </div>
+
+      <div class="hero-cta">
+        <button class="btn-primary" id="startInterviewBtn">
+          <span class="btn-icon">▶</span>
+          <span>Begin Interview</span>
+          <span class="btn-glow"></span>
+        </button>
+        <button class="btn-secondary" id="learnMoreBtn">
+          <span>See How It Works</span>
+          <span class="btn-arrow">→</span>
+        </button>
+      </div>
+    </div>
+
+    <div class="hero-visual">
+      <div class="orb-container">
+        <div class="orb orb-1"></div>
+        <div class="orb orb-2"></div>
+        <div class="orb orb-3"></div>
+        <div class="ai-avatar">
+          <div class="avatar-ring ring-1"></div>
+          <div class="avatar-ring ring-2"></div>
+          <div class="avatar-ring ring-3"></div>
+          <div class="avatar-core">
+            <span class="avatar-icon">◈</span>
+            <div class="avatar-pulse"></div>
+          </div>
+          <div class="waveform-container">
+            <div class="wave-bar" style="--i:1"></div>
+            <div class="wave-bar" style="--i:2"></div>
+            <div class="wave-bar" style="--i:3"></div>
+            <div class="wave-bar" style="--i:4"></div>
+            <div class="wave-bar" style="--i:5"></div>
+            <div class="wave-bar" style="--i:6"></div>
+            <div class="wave-bar" style="--i:7"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="scroll-indicator">
+      <div class="scroll-line"></div>
+      <span>Scroll to explore</span>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════════════════════════════════════════
+     SECTION 2 – FEATURES
+═══════════════════════════════════════════════════════════════════════════ -->
+  <section id="features" class="section features-section">
+    <div class="section-header">
+      <span class="section-label">Capabilities</span>
+      <h2 class="section-title">Why Choose <span class="gradient-text">ARIA?</span></h2>
+      <p class="section-desc">Advanced AI technology meets human-centered interview design</p>
+    </div>
+    <div class="features-grid">
+      <div class="feature-card" data-delay="0">
+        <div class="feature-icon-wrap">
+          <span class="feature-icon">🧠</span>
+        </div>
+        <h3>Adaptive Questioning</h3>
+        <p>Dynamically adjusts questions based on your responses and digs deeper into your project experience</p>
+        <div class="feature-glow"></div>
+      </div>
+      <div class="feature-card" data-delay="100">
+        <div class="feature-icon-wrap">
+          <span class="feature-icon">🎯</span>
+        </div>
+        <h3>Precision Scoring</h3>
+        <p>Multi-dimensional evaluation across technical skills, communication, problem-solving and domain knowledge</p>
+        <div class="feature-glow"></div>
+      </div>
+      <div class="feature-card" data-delay="200">
+        <div class="feature-icon-wrap">
+          <span class="feature-icon">🎙️</span>
+        </div>
+        <h3>Voice Interaction</h3>
+        <p>Speak your answers naturally using voice recognition — just like a real interview experience</p>
+        <div class="feature-glow"></div>
+      </div>
+      <div class="feature-card" data-delay="300">
+        <div class="feature-icon-wrap">
+          <span class="feature-icon">📊</span>
+        </div>
+        <h3>Detailed Analytics</h3>
+        <p>Comprehensive breakdown of performance with personalized improvement recommendations</p>
+        <div class="feature-glow"></div>
+      </div>
+      <div class="feature-card" data-delay="400">
+        <div class="feature-icon-wrap">
+          <span class="feature-icon">⚡</span>
+        </div>
+        <h3>Instant Results</h3>
+        <p>Get immediate AI-generated evaluation reports within seconds of completing your interview</p>
+        <div class="feature-glow"></div>
+      </div>
+      <div class="feature-card" data-delay="500">
+        <div class="feature-icon-wrap">
+          <span class="feature-icon">🚀</span>
+        </div>
+        <h3>Project-Tailored</h3>
+        <p>Questions specifically crafted around YOUR projects, making each interview uniquely personalized</p>
+        <div class="feature-glow"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════════════════════════════════════════
+     SECTION 3 – SETUP FORM
+═══════════════════════════════════════════════════════════════════════════ -->
+  <section id="setupSection" class="section setup-section hidden">
+    <div class="setup-container">
+      <div class="setup-header">
+        <div class="step-indicator">
+          <div class="step active" id="step1Dot">1</div>
+          <div class="step-line"></div>
+          <div class="step" id="step2Dot">2</div>
+          <div class="step-line"></div>
+          <div class="step" id="step3Dot">3</div>
+        </div>
+        <h2 class="setup-title">Configure Your <span class="gradient-text">Interview</span></h2>
+        <p class="setup-desc">Tell ARIA about the role and your background to get a personalized interview</p>
+      </div>
+
+      <form id="interviewForm" class="interview-form">
+        <!-- Step 1: Candidate Info -->
+        <div class="form-step" id="formStep1">
+          <div class="step-label">
+            <span class="step-num">01</span>
+            <span class="step-title">Candidate Information</span>
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label for="candidateName">Your Full Name *</label>
+              <div class="input-wrapper">
+                <span class="input-icon">👤</span>
+                <input type="text" id="candidateName" required />
+              </div>
+            </div>
+            <div class="form-group">
+              <label for="experience">Years of Experience *</label>
+              <div class="input-wrapper">
+                <span class="input-icon">📅</span>
+                <select id="experience" required>
+                  <option value="">Select experience level</option>
+                  <option value="Fresher (0-1 years)">Fresher (0-1 years)</option>
+                  <option value="Junior (1-3 years)">Junior (1-3 years)</option>
+                  <option value="Mid-level (3-5 years)">Mid-level (3-5 years)</option>
+                  <option value="Senior (5-8 years)">Senior (5-8 years)</option>
+                  <option value="Lead/Principal (8+ years)">Lead/Principal (8+ years)</option>
+                </select>
+              </div>
+            </div>
+          </div>
+          <div class="form-group full-width">
+            <label for="projects">Your Key Projects *</label>
+            <div class="input-wrapper">
+              <span class="input-icon top-icon">💼</span>
+              <textarea id="projects" rows="4" required></textarea>
+            </div>
+            <span class="field-hint">The more detail you provide, the more personalized your interview will be</span>
+          </div>
+          <button type="button" class="btn-next" id="nextToStep2">Continue →</button>
+        </div>
+
+        <!-- Step 2: Job Details -->
+        <div class="form-step hidden" id="formStep2">
+          <div class="step-label">
+            <span class="step-num">02</span>
+            <span class="step-title">Job Requirements</span>
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label for="jobTitle">Job Title *</label>
+              <div class="input-wrapper">
+                <span class="input-icon">💼</span>
+                <input type="text" id="jobTitle" required />
+              </div>
+            </div>
+            <div class="form-group">
+              <label for="requiredSkills">Required Skills *</label>
+              <div class="input-wrapper">
+                <span class="input-icon">⚙️</span>
+                <input type="text" id="requiredSkills" required />
+              </div>
+            </div>
+          </div>
+          <div class="form-group full-width">
+            <label for="jobDescription">Job Description *</label>
+            <div class="input-wrapper">
+              <span class="input-icon top-icon">📋</span>
+              <textarea id="jobDescription" rows="4" required></textarea>
+            </div>
+          </div>
+          <div class="form-actions">
+            <button type="button" class="btn-back" id="backToStep1">← Back</button>
+            <button type="button" class="btn-next" id="nextToStep3">Continue →</button>
+          </div>
+        </div>
+
+        <!-- Step 3: Review & Launch -->
+        <div class="form-step hidden" id="formStep3">
+          <div class="step-label">
+            <span class="step-num">03</span>
+            <span class="step-title">Review & Launch</span>
+          </div>
+          <div class="review-card">
+            <div class="review-section">
+              <h4>Candidate</h4>
+              <div class="review-row">
+                <span class="review-label">Name</span>
+                <span class="review-value" id="reviewName">-</span>
+              </div>
+              <div class="review-row">
+                <span class="review-label">Experience</span>
+                <span class="review-value" id="reviewExp">-</span>
+              </div>
+            </div>
+            <div class="review-divider"></div>
+            <div class="review-section">
+              <h4>Position</h4>
+              <div class="review-row">
+                <span class="review-label">Job Title</span>
+                <span class="review-value" id="reviewJob">-</span>
+              </div>
+              <div class="review-row">
+                <span class="review-label">Skills</span>
+                <span class="review-value" id="reviewSkills">-</span>
+              </div>
+            </div>
+          </div>
+          <div class="launch-info">
+            <div class="info-item">
+              <span class="info-icon">⏱️</span>
+              <span>Interview lasts approximately 5-8 minutes</span>
+            </div>
+            <div class="info-item">
+              <span class="info-icon">🎙️</span>
+              <span>You can type or use voice to answer questions</span>
+            </div>
+            <div class="info-item">
+              <span class="info-icon">📊</span>
+              <span>Full evaluation report provided at the end</span>
+            </div>
+          </div>
+          <div class="form-actions">
+            <button type="button" class="btn-back" id="backToStep2">← Back</button>
+            <button type="submit" class="btn-launch" id="launchBtn">
+              <span class="launch-icon">◈</span>
+              <span>Launch Interview with ARIA</span>
+              <div class="launch-shine"></div>
+            </button>
+          </div>
+        </div>
+      </form>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════════════════════════════════════════
+       SECTION 3.4 – CAMERA TEST
+  ═══════════════════════════════════════════════════════════════════════════ -->
+  <section id="cameraTestSection" class="section device-test-section hidden">
+    <div class="device-test-container wide-container">
+      <div class="test-header">
+        <h2>Camera Test</h2>
+        <p>Ensure your face is clearly visible and centered.</p>
+      </div>
+
+      <div class="test-content split-test-content">
+        <div class="test-video-side">
+          <div class="camera-test-wrapper">
+            <video id="cameraTestVideo" autoplay muted playsinline disablePictureInPicture
+              controlsList="nodownload noremoteplayback noplaybackrate"></video>
+            <div class="camera-overlay-badge hidden" id="faceDetectedBadge">
+              <span class="grid-icon">▦</span> Keep face centered
+            </div>
+          </div>
+        </div>
+        <div class="test-checklist-side">
+          <h3>Configure Camera</h3>
+          <p class="text-muted">Select your preferred video input device.</p>
+
+          <div class="success-box hidden" id="cameraSuccessBox">
+            <span class="icon">😊</span>
+            <div>
+              <strong>Face Detected</strong>
+              <p>You are ready to proceed.</p>
+            </div>
+          </div>
+
+          <div class="checklist">
+            <h4>Pre-interview Checklist</h4>
+            <div class="check-item active">
+              <span class="check-icon">✓</span>
+              <div>
+                <strong>Good Lighting</strong>
+                <p>Avoid strong backlighting behind you.</p>
+              </div>
+            </div>
+            <div class="check-item active">
+              <span class="check-icon">✓</span>
+              <div>
+                <strong>Face Visible</strong>
+                <p>Face detected clearly.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="form-actions form-actions-split">
+        <button type="button" class="btn-back" id="backToSetupFromCamBtn">← Back</button>
+        <button type="button" class="btn-next" id="proceedToMicBtn" disabled>Microphone Test →</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════════════════════════════════════════
+       SECTION 3.5 – DEVICE TEST (MIC)
+  ═══════════════════════════════════════════════════════════════════════════ -->
+  <section id="deviceTestSection" class="section device-test-section hidden">
+    <div class="device-test-container">
+      <div class="test-header">
+        <h2>Microphone Test</h2>
+        <p>Ensure your voice is clear and audible</p>
+      </div>
+
+      <div class="test-content">
+        <div class="test-reading-box">
+          <span class="test-label">READ THE PHRASE ALOUD</span>
+          <h3 class="test-phrase">"Hello, my microphone is working perfectly."</h3>
+          <div class="test-visualizer" id="testVisualizer">
+            <!-- visualizer bars populated by JS -->
+          </div>
+          <div class="test-result hidden" id="testResult">
+            <div class="result-icon">✅</div>
+            <div>
+              <div class="result-title">Microphone Test Passed!</div>
+              <div class="result-desc">Audio clarity is excellent</div>
+            </div>
+          </div>
+          <button class="btn-primary start-test-btn" id="startMicTestBtn">Start Test</button>
+        </div>
+      </div>
+
+      <div class="form-actions">
+        <div>
+          <button type="button" class="btn-back" id="backToCamBtn">← Back to Camera</button>
+          <button type="button" class="btn-secondary" id="skipMicTestBtn"
+            style="margin-left: 10px; opacity: 0.7; font-size: 0.8rem;">Skip Test</button>
+        </div>
+        <button type="button" class="btn-next" id="proceedToInterviewBtn" disabled>Proceed to Interview →</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════════════════════════════════════════
+       SECTION 4 – NEW INTERVIEW ROOM
+  ═══════════════════════════════════════════════════════════════════════════ -->
+  <section id="interviewSection" class="section new-interview-section hidden">
+    <!-- Topbar -->
+    <div class="interview-topbar">
+      <div class="topbar-logo">
+        <span class="logo-icon">◈</span>
+        <span class="logo-text">ARIA</span>
+      </div>
+      <div class="topbar-progress" id="progressText">QUESTION 1 / 5</div>
+      <div class="topbar-status">
+        <span class="status-indicator mic-active" id="topMicIndicator">🎤</span>
+        <span class="status-indicator cam-active" id="topCamIndicator">📷</span>
+      </div>
+    </div>
+
+    <!-- Main Content -->
+    <div class="interview-main">
+      <!-- Left: Question Area -->
+      <div class="question-area">
+        <div class="question-badge" id="questionCategory">TECHNICAL</div>
+        <h1 class="big-question" id="bigQuestionText">We are preparing your interview...</h1>
+
+        <div class="timer-pill countdown-in-place">
+          <div class="auto-record-container" id="autoRecordContainer">
+            <svg class="countdown-ring" viewBox="0 0 60 60">
+              <circle class="countdown-bg" cx="30" cy="30" r="26" />
+              <circle class="countdown-progress" id="countdownRing" cx="30" cy="30" r="26" />
+            </svg>
+            <div class="countdown-inner">
+              <span class="record-dot-auto" id="recordDotAuto"></span>
+              <span class="countdown-num" id="countdownNum">45</span>
+            </div>
+          </div>
+          <span class="auto-record-label" id="autoRecordLabel">Listening...</span>
+        </div>
+      </div>
+
+      <!-- Right: Video Area -->
+      <div class="video-area">
+        <div class="video-wrapper">
+          <video class="main-user-video" id="userWebcam" autoplay muted playsinline disablePictureInPicture
+            controlsList="nodownload noremoteplayback noplaybackrate"></video>
+          <div class="video-name-tag">
+            <span class="recording-pulse hidden" id="videoRecordingPulse"></span>
+            <span id="infoCandidate">Candidate</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Bottombar -->
+    <div class="interview-bottombar">
+      <div class="bottombar-left">
+        <span class="system-status-dot"></span> System Optimal
+      </div>
+
+      <div class="bottombar-center">
+        <span class="system-status-dot" style="opacity:0.4;"></span>
+      </div>
+
+      <div class="bottombar-right">
+        <!-- Re-use sendBtn id -->
+        <button class="next-question-btn" id="sendBtn" disabled>
+          Submit & Next ➔
+        </button>
+      </div>
+    </div>
+
+    <!-- Hidden elements to keep old JS functional without throwing errors -->
+    <div style="display:none;">
+      <div id="chatMessages"></div>
+      <textarea id="answerInput"></textarea>
+      <div id="typingIndicator"></div>
+      <div id="progressBar"></div>
+      <div id="ariaCore"></div>
+      <div id="ariaStatusText"></div>
+      <div id="infoRole"></div>
+      <div id="voiceVisualizer"></div>
+      <button id="muteBtn"></button>
+      <div id="webcamContainer"></div>
+      <span id="infoDuration"></span>
+      <button id="micBtn"></button>
+      <span id="recordBtnText"></span>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════════════════════════════════════════
+     SECTION 5 – EVALUATING LOADER
+═══════════════════════════════════════════════════════════════════════════ -->
+  <section id="evaluatingSection" class="section evaluating-section hidden">
+    <div class="evaluating-content">
+      <div class="eval-orb">
+        <div class="eval-ring r1"></div>
+        <div class="eval-ring r2"></div>
+        <div class="eval-ring r3"></div>
+        <div class="eval-core">◈</div>
+      </div>
+      <h2 class="eval-title">Analyzing Your Interview</h2>
+      <p class="eval-desc">ARIA is evaluating your responses across multiple dimensions...</p>
+      <div class="eval-steps">
+        <div class="eval-step" id="evalStep1">
+          <div class="eval-step-dot"></div>
+          <span>Processing interview transcript</span>
+        </div>
+        <div class="eval-step" id="evalStep2">
+          <div class="eval-step-dot"></div>
+          <span>Analyzing technical responses</span>
+        </div>
+        <div class="eval-step" id="evalStep3">
+          <div class="eval-step-dot"></div>
+          <span>Scoring performance categories</span>
+        </div>
+        <div class="eval-step" id="evalStep4">
+          <div class="eval-step-dot"></div>
+          <span>Generating personalized feedback</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════════════════════════════════════════
+     SECTION 6 – RESULTS
+═══════════════════════════════════════════════════════════════════════════ -->
+  <section id="resultsSection" class="section results-section hidden">
+    <div class="results-container">
+
+      <!-- Results Header -->
+      <div class="results-header">
+        <span class="results-label">Interview Complete</span>
+        <h2 class="results-title">Your <span class="gradient-text">Performance</span> Report</h2>
+        <p class="results-subtitle" id="resultsSubtitle">Interview completed successfully</p>
+      </div>
+
+      <!-- Score Hero -->
+      <div class="score-hero">
+        <div class="score-circle-container">
+          <svg class="score-ring" viewBox="0 0 200 200">
+            <circle class="ring-bg" cx="100" cy="100" r="85" />
+            <circle class="ring-progress" id="scoreRingProgress" cx="100" cy="100" r="85" />
+          </svg>
+          <div class="score-center">
+            <span class="score-number" id="scoreNumber">0</span>
+            <span class="score-slash">/100</span>
+            <span class="score-grade" id="scoreGrade">-</span>
+          </div>
+        </div>
+
+        <div class="score-meta">
+          <div class="verdict-badge" id="verdictBadge">-</div>
+          <div class="recommendation-badge" id="recommendationBadge">-</div>
+          <p class="score-summary" id="scoreSummary">-</p>
+          <div class="score-meta-stats">
+            <div class="meta-stat">
+              <span class="meta-icon">⏱️</span>
+              <span id="metaDuration">-</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Category Breakdown -->
+      <div class="results-grid">
+        <div class="result-card categories-card">
+          <h3 class="card-title">
+            <span class="card-icon">📊</span>
+            Performance Breakdown
+          </h3>
+          <div class="category-bars" id="categoryBars">
+            <!-- Filled by JS -->
+          </div>
+        </div>
+
+        <div class="result-card">
+          <h3 class="card-title">
+            <span class="card-icon">✅</span>
+            Your Strengths
+          </h3>
+          <ul class="strength-list" id="strengthList">
+            <!-- Filled by JS -->
+          </ul>
+        </div>
+
+        <div class="result-card improvements-card">
+          <h3 class="card-title">
+            <span class="card-icon">🎯</span>
+            Areas for Improvement
+          </h3>
+          <ul class="improvement-list" id="improvementList">
+            <!-- Filled by JS -->
+          </ul>
+        </div>
+
+        <div class="result-card feedback-card">
+          <h3 class="card-title">
+            <span class="card-icon">💬</span>
+            Detailed Feedback
+          </h3>
+          <p class="feedback-text" id="detailedFeedback">-</p>
+        </div>
+      </div>
+
+      <!-- Study Recommendations -->
+      <div class="study-section">
+        <h3 class="study-title">
+          <span class="study-icon">📚</span>
+          Recommended Study Topics
+        </h3>
+        <div class="study-chips" id="studyChips">
+          <!-- Filled by JS -->
+        </div>
+      </div>
+
+      <!-- Action Buttons -->
+      <div class="results-actions">
+        <button class="btn-retake" id="retakeBtn">
+          <span>↺</span>
+          <span>Retake Interview</span>
+        </button>
+        <button class="btn-newinterview" id="newInterviewBtn">
+          <span>+</span>
+          <span>New Interview</span>
+        </button>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- Toast Notification -->
+  <div class="toast" id="toast">
+    <span class="toast-icon">ℹ️</span>
+    <span id="toastMessage">Notification</span>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+
+</html>
